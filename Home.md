@@ -37,7 +37,7 @@ The secured endpoints are:
 
 ### SMART on FHIR Authorization server
 
-The `ca.uhn.fhir.jpa.starter.authorization` package contains a very basic OAuth server. It provides functionality for token introspection, client registration, user registration, and OAuth 2.0 `authorization_code` grant flow (token and authorize endpoints). Check the [Getting Started page](Getting-Started) page for details on the authorization workflow or learn more from the [SMART on FHIR IG](http://www.hl7.org/fhir/smart-app-launch/).
+The `ca.uhn.fhir.jpa.starter.authorization` package contains a very basic OAuth server. It provides functionality for token introspection, client registration, user registration, and OAuth 2.0 `authorization_code` grant flow (token and authorize endpoints). Check the [Getting Started page](1.-Getting-Started) page for details on the authorization workflow or learn more from the [SMART on FHIR IG](http://www.hl7.org/fhir/smart-app-launch/).
 
 This authorization server uses a SQL database to store users and clients. This is exposed in the debug endpoint. A homegrown auth server was built here instead of using a 3rd party identity provider because the SMART on FHIR flow includes non-standard patient context details. This would require proxying requests to the identity server. For production systems it is not recommended to use this authorization server.
 
@@ -71,7 +71,7 @@ This server supports exporting Formularies data  in bulk following the [FHIR Bul
 
 The `export` functionality is impemented in `src/main/java/ca/uhn/fhir/jpa/starter/ExportInterceptor.java` and the configuration can be found in `src/main/java/ca/uhn/fhir/jpa/starter/ExportConfig.java`.
 
-Check [the FHIR Server Interaction page](4.-FHIR-Server-Interaction) for detailed bulk data request flow.
+Check [the FHIR Server Interaction page](3.-FHIR-Server-Interaction) for detailed bulk data request flow.
 
 ### Debug endpoints
 
