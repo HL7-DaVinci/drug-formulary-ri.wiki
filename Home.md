@@ -1,10 +1,10 @@
-# Welcome to the Drug Formulary Server Reference Implimentation wiki!
+# Welcome to the Drug Formulary Server Reference Implementation wiki!
 
 ## Introduction
 
 This service is a reference FHIR server for the [Da Vinci US Drug Formulary
 Implementation
-Guide](https://build.fhir.org/ig/HL7/davinci-pdex-formulary/branches/stu2-draft//index.html). It is
+Guide](https://build.fhir.org/ig/HL7/davinci-pdex-formulary/branches/master/index.html). It is
 based on the [HAPI FHIR JPA
 Server](https://github.com/hapifhir/hapi-fhir-jpaserver-starter). This service provides a FHIR RESTful API for reading a health insurer's drug formulary information for patients/consumers.
 It can be accessed through an unauthenticated API to query the list of health plans provided by a payer and the medication and costs for each plan; or through an authenticated API that allows members/patients to query their individual formularies (if currently enrolled in a plan) and see which medications are covered by their insurance plan.
@@ -17,12 +17,12 @@ The authenticated access API follows the [SMART App Launch](http://hl7.org/fhir/
 ## Features
 
 ### Read Only
-This server only allows other systems to read data from the available enpoints (unless having `admin` priviledge).
+This server only allows other systems to read data from the available endpoints (unless having `admin` privilege).
 
 You may care to view the [Drug Formulary STU2 Postman Collection](https://www.getpostman.com/collections/487e668990c2e1d7dd37).
 ### Public Endpoints
 
-- Metadata (`/metadata`): query to this enpoint returns the capability statementdescribing the services.
+- Metadata (`/metadata`): query to this endpoint returns the capability statement describing the services.
 - InsurancePlan (`/InsurancePlan`): enables users to query payer insurance plan or  drug insurance offering comprised of drug benefits including a definition of drug tiers and their associated cost-sharing models and additional information about the plan.
 - Basic (`/Basic`): enables query for a drug's relationship to a drug plan, including drug tier, prior authorization requirements, and more.
 - MedicationKnowledge (`/MedicationKnowledge`): enables query for details about each medication within a formulary.
@@ -66,10 +66,10 @@ This server supports exporting Formularies data  in bulk following the [FHIR Bul
 |Service | Method | Description |
 |---------|--------|------------|
 |`/InsurancePlan/$export` | `GET` | Request to export all `InsurancePlan`, `Basic`, `MedicationKnowledge`, and `Location` resource types containing formulary related data associated with all formulary related plans.|
-|`/InsurancePlan/[:id]/$export` | `GET` | Resquest to export all `InsurancePlan`, `Basic`, `MedicationKnowledge`, and `Location` resource types containing formulary related data associated with the specific plan.|
+|`/InsurancePlan/[:id]/$export` | `GET` | Request to export all `InsurancePlan`, `Basic`, `MedicationKnowledge`, and `Location` resource types containing formulary related data associated with the specific plan.|
 
 
-The `export` functionality is impemented in `src/main/java/ca/uhn/fhir/jpa/starter/ExportInterceptor.java` and the configuration can be found in `src/main/java/ca/uhn/fhir/jpa/starter/ExportConfig.java`.
+The `export` functionality is implemented in `src/main/java/ca/uhn/fhir/jpa/starter/ExportInterceptor.java` and the configuration can be found in `src/main/java/ca/uhn/fhir/jpa/starter/ExportConfig.java`.
 
 Check [the FHIR Server Interaction page](3.-FHIR-Server-Interaction) for detailed bulk data request flow.
 
@@ -88,4 +88,4 @@ The `ca.uhn.fhir.jpa.starter.debug` package contains endpoints for debug use. Th
 }
 ```
 
-This last request is helpful in connectathons since everytime the server is restarted the clients table is not persisted. As such instead of making clients re-register and obtain new credentials everytime you can add the client back with the same details as before. 
+This last request is helpful in Connectathons since every time the server is restarted the clients table is not persisted. As such instead of making clients re-register and obtain new credentials every time you can add the client back with the same details as before. 
